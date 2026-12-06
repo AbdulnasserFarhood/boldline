@@ -55,6 +55,9 @@ window.CONTENT = {
     },
     en: {
       name: 'Abdulnasser Farhood',
+            status: 'Available for new projects',
+      statWorks: 'Published designs', statBrands: 'Brands', statCats: 'Design disciplines',
+      theme: 'Toggle light/dark mode',
       navWork: 'Work', navAbout: 'About', navContact: 'Contact', lang: 'عربي',
       lede: 'Graphic designer. I make <strong>brand identities and logos</strong>, packaging and social media design that people recognize at first glance.',
       ctaStart: 'Start a project', ctaWork: 'See the work',
