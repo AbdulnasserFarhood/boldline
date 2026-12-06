@@ -1,26 +1,53 @@
 :root{
-  --paper:#EDEFF3;
+  --bg:#0A0C16;
+  --surface:#121628;
+  --surface-2:#1A1F36;
+  --ink:#EDEFF7;
+  --mute:#8C93AB;
+  --rule:rgba(255,255,255,.09);
+  --cobalt:#4462FF;
+  --glow:rgba(68,98,255,.45);
+  --halo:rgba(68,98,255,.16);
+  --radius:22px;
+  --gap:14px;
+  --ease:cubic-bezier(.2,.75,.2,1);
+  color-scheme:dark;
+}
+/* الوضع الفاتح (ألوانك الأصلية) */
+[data-theme=light]{
+  --bg:#EDEFF3;
+  --surface:#FFFFFF;
+  --surface-2:#E3E6EE;
   --ink:#161A2E;
-  --cobalt:#2340FF;
   --mute:#5E6476;
-  --rule:#C9CDD6;
-  --white:#FFFFFF;
-  --gap:16px;
+  --rule:rgba(22,26,46,.11);
+  --cobalt:#2340FF;
+  --glow:rgba(35,64,255,.3);
+  --halo:rgba(35,64,255,.10);
+  color-scheme:light;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:140px}
 body{
   font-family:'Readex Pro',system-ui,sans-serif;
-  background:var(--paper);color:var(--ink);
-  font-size:17px;line-height:1.65;
-  -webkit-font-smoothing:antialiased;
+  color:var(--ink);font-size:17px;line-height:1.65;
+  -webkit-font-smoothing:antialiased;min-height:100vh;
+  background:radial-gradient(1000px 600px at 85% -15%,var(--halo),transparent 65%) no-repeat,var(--bg);
+  transition:background-color .3s,color .3s;
+}
+/* حبيبات خفيفة فوق الصفحة */
+body::after{
+  content:"";position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.04;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 img{display:block;max-width:100%}
 a{color:inherit}
 ol,ul{list-style:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:3px solid var(--cobalt);outline-offset:3px}
-.wrap{max-width:1240px;margin-inline:auto;padding-inline:clamp(18px,4vw,40px)}
+::selection{background:var(--cobalt);color:#fff}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:clamp(16px,4vw,40px)}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
