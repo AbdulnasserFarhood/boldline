@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Abdulnasser Farhood | Bold Line</title>
+  <meta name="description" content="Graphic designer: brand identities, logos, packaging, motion and social media design.">
+  <meta property="og:title" content="Abdulnasser Farhood | Bold Line">
+  <meta property="og:image" content="https://cdn.dribbble.com/userupload/42799914/file/original-f308b37b0db9dbb09099e77a13d811d5.jpg?resize=1200x0">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/gallery.css">
+  <link rel="stylesheet" href="css/lightbox.css">
+</head>
+<body>
+
+  <header class="top wrap">
+    <a class="mark" href="#"><i></i>Bold Line</a>
+    <nav>
+      <a href="#work" data-t="navWork"></a>
+      <a href="#about" data-t="navAbout"></a>
+      <a href="#contact" class="keep" data-t="navContact"></a>
+      <button class="lang" id="langBtn" type="button"></button>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero wrap">
+      <h1 data-t="name"></h1>
+      <div class="bar" aria-hidden="true"></div>
+      <div class="hero-foot">
+        <p class="lede" data-t="lede"></p>
+        <div class="actions">
+          <a class="btn solid" href="#contact" data-t="ctaStart"></a>
+          <a class="btn ghost" href="#work" data-t="ctaWork"></a>
+        </div>
+      </div>
+    </div>
+
+    <section class="wrap" aria-labelledby="h-featured">
+      <div class="head">
+        <h2 id="h-featured" data-t="featuredTitle"></h2>
+        <p data-t="featuredNote"></p>
+      </div>
+      <div class="gallery featured" id="featured" data-list="featured"></div>
+    </section>
+
+    <nav class="subnav" id="work" aria-label="Sections">
+      <div class="wrap subnav-inner" id="subnav"></div>
+    </nav>
+
+    <div id="sections"></div>
+
+    <section class="wrap" aria-labelledby="h-brands">
+      <div class="head"><h2 id="h-brands" data-t="brandsTitle"></h2></div>
+      <ul class="brands" id="brands"></ul>
+    </section>
+
+    <section class="wrap" id="about" aria-labelledby="h-about">
+      <div class="head"><h2 id="h-about" data-t="aboutTitle"></h2></div>
+      <div class="about">
+        <p class="bio" data-t="bio"></p>
+        <ol class="history" id="history"></ol>
+      </div>
+    </section>
+
+    <section class="wrap contact" id="contact" aria-labelledby="h-contact">
+      <h2 id="h-contact" data-t="contactTitle"></h2>
+      <div class="bar static" aria-hidden="true"></div>
+      <div class="actions" id="contactLinks"></div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <span>© <span id="year"></span> Abdulnasser Farhood</span>
+    <a href="https://dribbble.com/boldline" target="_blank" rel="noopener">dribbble.com/boldline</a>
+  </footer>
+
+  <dialog id="lightbox">
+    <div class="lb">
+      <button class="lb-close" id="lbClose" type="button">×</button>
+      <button class="lb-nav lb-prev" id="lbPrev" type="button">‹</button>
+      <div class="lb-ph"><img id="lbImg" alt=""></div>
+      <div class="lb-cap">
+        <span id="lbTitle"></span>
+        <a id="lbLink" target="_blank" rel="noopener" data-t="openDribbble"></a>
+      </div>
+      <button class="lb-nav lb-next" id="lbNext" type="button">›</button>
+    </div>
+  </dialog>
+
+  <!-- البيانات أولاً، بعدين الكود -->
+  <script src="js/data/content.js"></script>
+  <script src="js/data/shots.js"></script>
+  <script src="js/gallery.js"></script>
+  <script src="js/lightbox.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
