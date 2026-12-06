@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>لوحة التحكم | Bold Line</title>
+  <script>try{var t=localStorage.getItem('bl-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin">
+
+  <header class="a-top">
+    <a class="mark" href="index.html"><i></i>Bold Line <small>لوحة التحكم</small></a>
+    <span class="a-status" id="status"></span>
+    <div class="a-actions">
+      <button class="a-btn" id="addBtn" type="button">+ تصميم جديد</button>
+      <a class="a-btn" href="index.html?draft" target="_blank">معاينة ↗</a>
+      <button class="a-btn" id="copyBtn" type="button">نسخ الكود</button>
+      <button class="a-btn solid" id="exportBtn" type="button">تنزيل shots.js</button>
+      <button class="a-btn danger" id="resetBtn" type="button">تراجع عن الكل</button>
+    </div>
+  </header>
+
+  <nav class="a-tabs" id="tabs"></nav>
+  <p class="a-hint" id="hint"></p>
+  <ol class="a-grid" id="grid"></ol>
+
+  <!-- تعديل تصميم -->
+  <dialog id="editDlg" class="a-dlg">
+    <form id="editForm">
+      <div class="a-dlg-head"><h2>تعديل التصميم</h2><button type="button" class="x" id="editX">×</button></div>
+      <div class="a-edit">
+        <div class="a-col">
+          <p class="a-label">اكبس أو اسحب على الصورة لتحدد شو بيضل ظاهر بالقص</p>
+          <div class="fp"><div class="fp-in" id="fpIn"><img id="fpImg" alt="" draggable="false"><i id="fpDot"></i></div></div>
+          <label>الزوم <output id="zoomOut"></output>
+            <input type="range" name="zoom" min="1" max="2.5" step="0.05">
+          </label>
+          <div class="pvs">
+            <figure><div class="pv" style="aspect-ratio:4/3"><img alt=""></div><figcaption>بالشبكة</figcaption></figure>
+            <figure><div class="pv" style="aspect-ratio:16/7"><img alt=""></div><figcaption>بعرض الصفحة</figcaption></figure>
+          </div>
+          <button type="button" class="a-btn" id="centerBtn">رجّع القص للنص</button>
+        </div>
+        <div class="a-col">
+          <label>الاسم<input name="title" required></label>
+          <label>القسم<select name="cat"></select></label>
+          <label>الحجم
+            <select name="size">
+              <option value="m">عادي</option>
+              <option value="l">كبير (ثلثين العرض)</option>
+              <option value="xl">بعرض الصفحة</option>
+            </select>
+          </label>
+          <label>الثمبنيل (صورة الواجهة)
+            <input name="thumb" dir="auto" placeholder="رابط صورة، أو img/thumbs/name.jpg">
+            <small>اتركه فاضي لتستعمل الصورة الأصلية. العرض المكبّر دايماً بيفتح الأصلية.</small>
+          </label>
+          <label class="chk"><input type="checkbox" name="contain"> اعرض الصورة كاملة بلا قص</label>
+          <label class="chk"><input type="checkbox" name="hidden"> مخفي عن الموقع (بيضل محفوظ)</label>
+          <label>الصورة الأصلية<input name="img" dir="auto" required></label>
+        </div>
+      </div>
+      <div class="a-dlg-foot">
+        <button type="button" class="a-btn danger" id="delBtn">حذف</button>
+        <span></span>
+        <button type="button" class="a-btn" id="editCancel">إلغاء</button>
+        <button type="submit" class="a-btn solid">حفظ</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- إضافة تصميم -->
+  <dialog id="addDlg" class="a-dlg small">
+    <form id="addForm">
+      <div class="a-dlg-head"><h2>تصميم جديد</h2><button type="button" class="x" id="addX">×</button></div>
+      <div class="a-col">
+        <label>رابط الشوت على دريبل<input name="shot" dir="ltr" required placeholder="https://dribbble.com/shots/12345678-..."></label>
+        <label>رابط الصورة<input name="img" dir="ltr" required placeholder="https://cdn.dribbble.com/userupload/...">
+          <small>كبسة يمين على الصورة بدريبل ← Copy image address</small></label>
+        <label>الاسم<input name="title" required></label>
+        <label>القسم<select name="cat"></select></label>
+      </div>
+      <div class="a-dlg-foot"><span></span>
+        <button type="button" class="a-btn" id="addCancel">إلغاء</button>
+        <button type="submit" class="a-btn solid">إضافة لأول القسم</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="js/data/content.js"></script>
+  <script src="js/data/shots.js"></script>
+  <script src="js/gallery.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
