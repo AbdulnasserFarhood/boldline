@@ -7,6 +7,8 @@
   <meta name="description" content="Graphic designer: brand identities, logos, packaging, motion and social media design.">
   <meta property="og:title" content="Abdulnasser Farhood | Bold Line">
   <meta property="og:image" content="https://cdn.dribbble.com/userupload/42799914/file/original-f308b37b0db9dbb09099e77a13d811d5.jpg?resize=1200x0">
+  <meta name="theme-color" content="#0A0C16">
+  <script>try{var t=localStorage.getItem('bl-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,18 +21,26 @@
 </head>
 <body>
 
-  <header class="top wrap">
-    <a class="mark" href="#"><i></i>Bold Line</a>
-    <nav>
-      <a href="#work" data-t="navWork"></a>
-      <a href="#about" data-t="navAbout"></a>
-      <a href="#contact" class="keep" data-t="navContact"></a>
-      <button class="lang" id="langBtn" type="button"></button>
-    </nav>
+  <header class="site-head">
+    <div class="wrap">
+      <div class="top">
+        <a class="mark" href="#"><i></i>Bold Line</a>
+        <nav class="top-nav">
+          <a href="#work" data-t="navWork"></a>
+          <a href="#about" data-t="navAbout"></a>
+          <a href="#contact" class="keep" data-t="navContact"></a>
+        </nav>
+        <div class="top-tools">
+          <button class="icon-btn" id="themeBtn" type="button">◐</button>
+          <button class="lang" id="langBtn" type="button"></button>
+        </div>
+      </div>
+    </div>
   </header>
 
   <main>
     <div class="hero wrap">
+      <span class="status"><i></i><span data-t="status"></span></span>
       <h1 data-t="name"></h1>
       <div class="bar" aria-hidden="true"></div>
       <div class="hero-foot">
@@ -40,6 +50,7 @@
           <a class="btn ghost" href="#work" data-t="ctaWork"></a>
         </div>
       </div>
+      <ul class="stats" id="stats"></ul>
     </div>
 
     <section class="wrap" aria-labelledby="h-featured">
@@ -51,28 +62,30 @@
     </section>
 
     <nav class="subnav" id="work" aria-label="Sections">
-      <div class="wrap subnav-inner" id="subnav"></div>
+      <div class="wrap"><div class="subnav-inner" id="subnav"></div></div>
     </nav>
 
     <div id="sections"></div>
 
     <section class="wrap" aria-labelledby="h-brands">
       <div class="head"><h2 id="h-brands" data-t="brandsTitle"></h2></div>
-      <ul class="brands" id="brands"></ul>
+      <div class="marquee"><ul class="marquee-track" id="brands"></ul></div>
     </section>
 
     <section class="wrap" id="about" aria-labelledby="h-about">
       <div class="head"><h2 id="h-about" data-t="aboutTitle"></h2></div>
       <div class="about">
-        <p class="bio" data-t="bio"></p>
-        <ol class="history" id="history"></ol>
+        <div class="card"><p class="bio" data-t="bio"></p></div>
+        <div class="card"><ol class="history" id="history"></ol></div>
       </div>
     </section>
 
     <section class="wrap contact" id="contact" aria-labelledby="h-contact">
-      <h2 id="h-contact" data-t="contactTitle"></h2>
-      <div class="bar static" aria-hidden="true"></div>
-      <div class="actions" id="contactLinks"></div>
+      <div class="contact-card">
+        <h2 id="h-contact" data-t="contactTitle"></h2>
+        <div class="bar static" aria-hidden="true"></div>
+        <div class="actions" id="contactLinks"></div>
+      </div>
     </section>
   </main>
 
@@ -87,14 +100,13 @@
       <button class="lb-nav lb-prev" id="lbPrev" type="button">‹</button>
       <div class="lb-ph"><img id="lbImg" alt=""></div>
       <div class="lb-cap">
-        <span id="lbTitle"></span>
+        <div><span id="lbTitle"></span><span id="lbCount" dir="ltr"></span></div>
         <a id="lbLink" target="_blank" rel="noopener" data-t="openDribbble"></a>
       </div>
       <button class="lb-nav lb-next" id="lbNext" type="button">›</button>
     </div>
   </dialog>
 
-  <!-- البيانات أولاً، بعدين الكود -->
   <script src="js/data/content.js"></script>
   <script src="js/data/shots.js"></script>
   <script src="js/gallery.js"></script>
